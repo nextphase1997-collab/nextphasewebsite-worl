@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextPhase Media - Smart Solutions. Real Growth.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #007bff;
+            --secondary-purple: #6f42c1;
+            --light-blue: #e7f0ff;
+            --white: #ffffff;
+            --dark-gray: #333333;
+            --medium-gray: #666666;
+            --light-gray: #f8f9fa;
+            --gradient: linear-gradient(45deg, var(--primary-blue), var(--secondary-purple));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background-color: var(--white);
+            scroll-behavior: smooth;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: var(--white);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--dark-gray);
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger .bar {
+            width: 25px;
+            height: 3px;
+            background-color: var(--dark-gray);
+            margin: 4px 0;
+            transition: 0.4s;
+        }
+
+        /* Hero Section */
+        #hero {
+            background: var(--gradient);
+            color: var(--white);
+            text-align: center;
+            padding: 150px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 70vh;
+        }
+
+        #hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        #hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .cta-buttons .btn {
+            display: inline-block;
+            background-color: var(--white);
+            color: var(--secondary-purple);
+            padding: 15px 30px;
+            border-radius: 50px;
+            margin: 0 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-buttons .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            background-color: var(--light-blue);
+        }
+
+        /* General Section Styling */
+        section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        section:nth-of-type(even) {
+            background-color: var(--light-gray);
+        }
+
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--dark-gray);
+        }
+
+        .section-description {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto 60px auto;
+            color: var(--medium-gray);
+        }
+
+        /* About Us */
+        #about .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        #about .about-text, #about .about-highlights {
+            flex: 1;
+            min-width: 300px;
+            text-align: left;
+        }
+
+        #about .about-text p {
+            margin-bottom: 20px;
+            color: var(--medium-gray);
+        }
+
+        #about .about-highlights ul {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        #about .about-highlights li {
+            background-color: var(--white);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 600;
+            color: var(--dark-gray);
+            transition: transform 0.3s ease;
+        }
+
+        #about .about-highlights li:hover {
+            transform: translateY(-5px);
+        }
+
+        #about .about-highlights li i {
+            font-size: 1.8rem;
+            color: var(--primary-blue);
+        }
+
+        /* Services Section */
+        #services .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        #services .service-card {
+            background-color: var(--white);
+            padding: 40px 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+
+        #services .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        #services .service-card i {
+            font-size: 3.5rem;
+            color: var(--secondary-purple);
+            margin-bottom: 25px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        #services .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        #services .service-card p {
+            color: var(--medium-gray);
+            font-size: 0.95rem;
+        }
+
+        /* Portfolio Section */
+        #portfolio .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        #portfolio .portfolio-item {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: left;
+        }
+
+        #portfolio .portfolio-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        #portfolio .portfolio-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        #portfolio .portfolio-info {
+            padding: 20px;
+        }
+
+        #portfolio .portfolio-info h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--dark-gray);
+        }
+
+        #portfolio .portfolio-info p {
+            font-size: 0.9rem;
+            color: var(--medium-gray);
+        }
+
+        /* Why Choose Us */
+        #why-choose-us .choose-us-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        #why-choose-us .choose-us-item {
+            background-color: var(--white);
+            padding: 35px 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+
+        #why-choose-us .choose-us-item:hover {
+            transform: translateY(-8px);
+        }
+
+        #why-choose-us .choose-us-item i {
+            font-size: 3rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        #why-choose-us .choose-us-item h3 {
+            font-size: 1.4rem;
+        }
+
+        /* Testimonials */
+        #testimonials .testimonial-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        #testimonials .testimonial-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            max-width: 450px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        #testimonials .testimonial-card:hover {
+            transform: translateY(-5px);
+        }
+
+        #testimonials .testimonial-card .quote {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: var(--medium-gray);
+            margin-bottom: 25px;
+        }
+
+        #testimonials .testimonial-card .client-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        #testimonials .testimonial-card .client-info img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary-blue);
+        }
+
+        #testimonials .testimonial-card .client-info .client-name {
+            font-weight: 600;
+            color: var(--dark-gray);
+            font-size: 1.1rem;
+        }
+
+        /* Pricing */
+        #pricing .pricing-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        #pricing .pricing-card {
+            background-color: var(--white);
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            max-width: 350px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        #pricing .pricing-card.highlight {
+            border-color: var(--primary-blue);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12), 0 0 0 5px var(--light-blue);
+            transform: translateY(-10px);
+        }
+
+        #pricing .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        #pricing .pricing-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+        }
+
+        #pricing .pricing-card .price {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        #pricing .pricing-card .price span {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: var(--medium-gray);
+        }
+
+        #pricing .pricing-card ul {
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        #pricing .pricing-card ul li {
+            margin-bottom: 12px;
+            color: var(--medium-gray);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        #pricing .pricing-card ul li i {
+            color: var(--primary-blue);
+            margin-right: 10px;
+        }
+
+        #pricing .pricing-card .btn {
+            display: inline-block;
+            background: var(--gradient);
+            color: var(--white);
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        #pricing .pricing-card .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Contact Section */
+        #contact {
+            background: var(--gradient);
+            color: var(--white);
+            padding: 80px 0;
+        }
+
+        #contact h2 {
+            color: var(--white);
+            -webkit-text-fill-color: var(--white); /* Override for gradient */
+        }
+
+        #contact .contact-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 50px;
+        }
+
+        #contact .contact-form-container,
+        #contact .contact-info-container {
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+            text-align: left;
+        }
+
+        #contact .contact-form-container h3,
+        #contact .contact-info-container h3 {
+            color: var(--white);
+            margin-bottom: 25px;
+        }
+
+        #contact .contact-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        #contact .contact-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--white);
+        }
+
+        #contact .contact-form input[type="text"],
+        #contact .contact-form input[type="email"],
+        #contact .contact-form input[type="tel"],
+        #contact .contact-form select,
+        #contact .contact-form textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 8px;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            font-size: 1rem;
+            outline: none;
+            transition: background-color 0.3s ease;
+        }
+
+        #contact .contact-form input::placeholder,
+        #contact .contact-form textarea::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        #contact .contact-form input:focus,
+        #contact .contact-form textarea:focus {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        #contact .contact-form button {
+            background-color: var(--white);
+            color: var(--secondary-purple);
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            width: 100%;
+        }
+
+        #contact .contact-form button:hover {
+            transform: translateY(-3px);
+            background-color: var(--light-blue);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        #contact .contact-info-container ul li {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.1rem;
+            color: var(--white);
+        }
+
+        #contact .contact-info-container ul li i {
+            font-size: 1.5rem;
+            color: var(--white);
+        }
+
+        #contact .whatsapp-button {
+            display: inline-flex;
+            align-items: center;
+            background-color: #25d366;
+            color: var(--white);
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-top: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        #contact .whatsapp-button i {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+
+        #contact .whatsapp-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        #contact .social-icons {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        #contact .social-icons a {
+            color: var(--white);
+            font-size: 1.8rem;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        #contact .social-icons a:hover {
+            transform: translateY(-5px);
+            color: var(--light-blue);
+        }
+
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-gray);
+            color: var(--white);
+            padding: 50px 0 20px 0;
+            text-align: center;
+        }
+
+        footer .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        footer .logo {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        footer .footer-nav ul {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 30px;
+            gap: 25px;
+        }
+
+        footer .footer-nav a {
+            color: var(--white);
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        footer .footer-nav a:hover {
+            color: var(--primary-blue);
+        }
+
+        footer .copyright {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            width: 100%;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            #hero h1 {
+                font-size: 2.8rem;
+            }
+
+            #hero p {
+                font-size: 1.1rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+                padding: 20px 0;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 15px 0;
+                text-align: center;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .cta-buttons .btn {
+                width: 80%;
+                margin: 0 auto;
+            }
+
+            #about .about-content,
+            #contact .contact-content {
+                flex-direction: column;
+            }
+
+            #about .about-text, #about .about-highlights,
+            #contact .contact-form-container, #contact .contact-info-container {
+                width: 100%;
+                max-width: none;
+            }
+
+            #portfolio .portfolio-item img {
+                height: 180px;
+            }
+
+            #pricing .pricing-card.highlight {
+                transform: none; /* Remove special hover on smaller screens */
+            }
+        }
+
+        @media (max-width: 576px) {
+            #hero {
+                padding: 100px 15px;
+            }
+
+            #hero h1 {
+                font-size: 2.2rem;
+            }
+
+            #hero p {
+                font-size: 1rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            .cta-buttons .btn {
+                width: 90%;
+            }
+
+            #services .service-card,
+            #why-choose-us .choose-us-item,
+            #pricing .pricing-card,
+            #testimonials .testimonial-card {
+                padding: 30px 20px;
+            }
+
+            #contact .contact-form-container,
+            #contact .contact-info-container {
+                padding: 30px;
+            }
+
+            footer .footer-nav ul {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#hero" class="logo">NextPhase Media</a>
+                <ul class="nav-links">
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#why-choose-us">Why Us</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero">
+            <div class="container">
+                <h1>Grow Your Business with AI-Powered Marketing</h1>
+                <p>Helping small businesses scale with creative ads, automation, and branding.</p>
+                <div class="cta-buttons">
+                    <a href="#contact" class="btn">Get Free Consultation</a>
+                    <a href="#portfolio" class="btn">View Portfolio</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about">
+            <div class="container">
+                <h2>About NextPhase Media</h2>
+                <p class="section-description">We are a dynamic digital marketing agency dedicated to empowering small businesses to thrive in the digital landscape. We combine innovative AI strategies with creative expertise to deliver measurable results.</p>
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3>Our Mission & Vision</h3>
+                        <p><strong>Mission:</strong> To provide accessible, effective, and cutting-edge digital marketing solutions that drive growth and enhance brand presence for small and medium-sized businesses.</p>
+                        <p><strong>Vision:</strong> To be the leading partner for businesses seeking to leverage artificial intelligence and creative strategies for unparalleled market success.</p>
+                    </div>
+                    <div class="about-highlights">
+                        <h3>Why Choose Us</h3>
+                        <ul>
+                            <li><i class="fas fa-hand-holding-usd"></i> Affordable Packages</li>
+                            <li><i class="fas fa-rocket"></i> Fast Delivery</li>
+                            <li><i class="fas fa-headset"></i> 24/7 Support</li>
+                            <li><i class="fas fa-chart-line"></i> Proven Growth</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services">
+            <div class="container">
+                <h2>Our Services</h2>
+                <p class="section-description">We offer a comprehensive suite of digital marketing services designed to elevate your brand and connect with your audience.</p>
+                <div class="service-grid">
+                    <div class="service-card">
+                        <i class="fas fa-robot"></i>
+                        <h3>AI WhatsApp Bots</h3>
+                        <p>Automate customer support, lead generation, and sales with intelligent WhatsApp chatbots.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-share-alt"></i>
+                        <h3>Social Media Content</h3>
+                        <p>Engaging posters, viral reels, and compelling captions to boost your social media presence.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-lightbulb"></i>
+                        <h3>Branding & Design</h3>
+                        <p>Crafting unique logos, brand guides, and marketing materials that resonate with your audience.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-video"></i>
+                        <h3>Video Editing & Ads</h3>
+                        <p>High-quality video production and captivating ad creatives that convert viewers into customers.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section id="portfolio">
+            <div class="container">
+                <h2>Our Work Speaks for Itself</h2>
+                <p class="section-description">Explore a selection of our recent projects showcasing our creativity and impact.</p>
+                <div class="portfolio-grid">
+                    <div class="portfolio-item">
+                        <img src="https://via.placeholder.com/400x220/8a2be2/ffffff?text=Social+Poster+1" alt="Social Media Poster">
+                        <div class="portfolio-info">
+                            <h4>Creative Social Poster</h4>
+                            <p>Engaging graphic for a local cafe promotion.</p>
+                        </div>
+                    </div>
+                    <div class="portfolio-item">
+                        <img src="https://via.placeholder.com/400x220/007bff/ffffff?text=Branding+Mockup" alt="Branding Mockup">
+                        <div class="portfolio-info">
+                            <h4>Complete Branding Package</h4>
+                            <p>Logo and visual identity for a tech startup.</p>
+                        </div>
+                    </div>
+                    <div class="portfolio-item">
+                        <img src="https://via.placeholder.com/400x220/6f42c1/ffffff?text=Short+Video+Ad" alt="Short Video Ad">
+                        <div class="portfolio-info">
+                            <h4>Dynamic Video Ad Creative</h4>
+                            <p>Short, punchy video ad for an e-commerce brand.</p>
+                        </div>
+                    </div>
+                    <div class="portfolio-item">
+                        <img src="https://via.placeholder.com/400x220/007bff/ffffff?text=WhatsApp+Bot+UI" alt="WhatsApp Bot UI">
+                        <div class="portfolio-info">
+                            <h4>WhatsApp Bot Interface</h4>
+                            <p>User-friendly design for an AI customer service bot.</p>
+                        </div>
+                    </div>
+                    <div class="portfolio-item">
+                        <img src="https://via.placeholder.com/400x220/8a2be2/ffffff?text=Reel+Graphic" alt="Reel Graphic">
+                        <div class="portfolio-info">
+                            <h4>Instagram Reel Graphic</h4>
+                            <p>Visually appealing graphic for an educational reel.</p>
+                        </div>
+                    </div>
+                    <div class="portfolio-item">
+                        <img src="https://via.placeholder.com/400x220/6f42c1
